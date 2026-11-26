@@ -369,28 +369,24 @@ img {
 }
 
 .ecp-bg-sketch--about-tr {
-  top: 24px;
-  right: 28px;
+  top: 16px;
+  right: 16px;
   width: 240px;
-  opacity: 0.16;
-  color: var(--ecp-green);
+  opacity: 0.22;
 }
 
 .ecp-bg-sketch--about-bl {
-  bottom: 24px;
-  left: 20px;
-  width: 210px;
-  opacity: 0.14;
-  color: var(--ecp-green);
+  bottom: 16px;
+  left: 16px;
+  width: 220px;
+  opacity: 0.2;
 }
 
 .ecp-bg-sketch--solutions-tr {
-  top: 32px;
-  right: 4%;
-  width: 190px;
+  top: 24px;
+  right: 3%;
+  width: 200px;
   opacity: 0.18;
-  color: var(--ecp-green);
-  animation: cloudDrift 9s ease-in-out infinite;
 }
 
 .ecp-bg-sketch--dark-contour {
@@ -402,20 +398,18 @@ img {
 }
 
 .ecp-bg-sketch--contact-wheat {
-  bottom: 0;
-  right: 2%;
-  width: 440px;
-  max-width: 65%;
-  opacity: 0.15;
-  color: var(--ecp-green);
+  bottom: -10px;
+  right: 1%;
+  width: 300px;
+  max-width: 45%;
+  opacity: 0.16;
 }
 
 .ecp-bg-sketch--contact-leaf {
-  top: 30px;
-  left: 35%;
-  width: 120px;
+  top: 22px;
+  left: 36%;
+  width: 165px;
   opacity: 0.16;
-  color: var(--ecp-green);
 }
 
 /* Organic SVG Wave Dividers */
@@ -588,12 +582,62 @@ img {
   margin-bottom: 16px;
 }
 
+/* Two-Tone Scroll-Fill Heading Effect (Reference Image 2) */
+.ecp-scroll-fill-title {
+  background-image: linear-gradient(
+    90deg,
+    var(--ecp-forest) 0%,
+    var(--ecp-forest) 50%,
+    rgba(0, 101, 47, 0.28) 50%,
+    rgba(0, 101, 47, 0.28) 100%
+  );
+  background-size: 200% 100%;
+  background-position: var(--fill-pos, 100%) 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: background-position 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecp-scroll-fill-title {
+    background-position: 0% 0%;
+  }
+}
+
 .ecp-title--dark {
   color: var(--ecp-forest-ink);
 }
 
 .ecp-title--white {
   color: var(--ecp-white);
+}
+
+/* Fresh Crops & Produce Photographic Border Strip (Reference Image 3) */
+.ecp-produce-border {
+  position: relative;
+  width: 100%;
+  background: var(--ecp-white);
+  line-height: 0;
+  overflow: hidden;
+  margin-bottom: -1px;
+}
+
+.ecp-produce-border__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.ecp-produce-border__base {
+  height: 12px;
+  width: 100%;
+  background: var(--ecp-forest);
+  margin-top: -8px;
+  position: relative;
+  z-index: 2;
 }
 
 /* ==========================================================================
@@ -1726,12 +1770,32 @@ img {
   color: var(--ecp-forest-ink);
 }
 
+/* Leaf-Masked Photo + Numbered Active-Green FAQ Accordion (Reference Image 1) */
+.ecp-leaf-photo-wrap {
+  position: relative;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.ecp-leaf-photo-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 34px rgba(0, 101, 47, 0.14));
+  transition: transform 0.55s var(--ecp-ease);
+}
+
+.ecp-leaf-photo-wrap:hover .ecp-leaf-photo-svg {
+  transform: scale(1.025);
+}
+
 .ecp-faq .accordion-item {
-  border: 1px solid var(--ecp-border);
+  border: 1px solid #d9e2d8;
   border-radius: 12px !important;
   overflow: hidden;
-  margin-bottom: 12px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  margin-bottom: 14px;
+  background: var(--ecp-white);
+  transition: background-color 0.35s var(--ecp-ease), border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
 }
 
 .ecp-faq .accordion-item:hover {
@@ -1739,22 +1803,63 @@ img {
   box-shadow: var(--ecp-shadow-sm);
 }
 
+.ecp-faq .accordion-item.is-open {
+  background: var(--ecp-forest);
+  border-color: var(--ecp-forest);
+  box-shadow: 0 16px 34px rgba(0, 101, 47, 0.2);
+}
+
 .ecp-faq .accordion-button {
   font-family: var(--font-heading);
   font-weight: 700;
-  color: var(--ecp-forest-ink);
-  background: var(--ecp-white);
-  padding: 16px 20px;
-}
-
-.ecp-faq .accordion-button:not(.collapsed) {
+  font-size: 1.02rem;
   color: var(--ecp-forest);
-  background: var(--ecp-sage);
-  box-shadow: none;
+  background: transparent;
+  padding: 18px 22px;
+  gap: 12px;
+  box-shadow: none !important;
 }
 
-.ecp-faq .accordion-button:focus {
-  box-shadow: none;
+.ecp-faq .accordion-button::after {
+  display: none;
+}
+
+.ecp-faq__num {
+  font-weight: 800;
+  min-width: 28px;
+}
+
+.ecp-faq__toggle-icon {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #edf5ef;
+  border: 1px solid #cfe3d4;
+  color: var(--ecp-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ecp-ease), background-color 0.3s ease;
+}
+
+.ecp-faq .accordion-item.is-open .accordion-button {
+  color: var(--ecp-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ecp-faq .accordion-item.is-open .ecp-faq__toggle-icon {
+  background: var(--ecp-white);
+  border-color: var(--ecp-white);
+  color: var(--ecp-forest);
+  transform: rotate(180deg);
+}
+
+.ecp-faq .accordion-body {
+  color: rgba(255, 255, 255, 0.9);
+  padding: 16px 22px 20px;
+  font-size: 0.94rem;
 }
 
 /* ==========================================================================
@@ -1888,14 +1993,33 @@ img {
 }
 
 /* ==========================================================================
-   11. TESTIMONIALS SPLIT SLIDER
+   11. TESTIMONIALS SPLIT SLIDER (Offset Frame & Edge Leaf Arrows - Ref Image 4)
    ========================================================================== */
+.ecp-testimonial-portrait-wrap {
+  position: relative;
+  height: 410px;
+  z-index: 1;
+}
+
+.ecp-testimonial-portrait-wrap::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  bottom: 14px;
+  left: 14px;
+  border: 1.5px solid var(--ecp-lime);
+  border-radius: var(--ecp-radius-md);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .ecp-testimonial-portrait {
   position: relative;
+  z-index: 1;
   border-radius: var(--ecp-radius-md);
   overflow: hidden;
-  height: 410px;
-  border: 2px solid rgba(98, 195, 51, 0.45);
+  height: 100%;
   box-shadow: var(--ecp-shadow-sm);
 }
 
@@ -1906,10 +2030,14 @@ img {
   object-position: top center;
 }
 
+.ecp-testimonial-card-col {
+  position: relative;
+}
+
 .ecp-testimonial-box {
   background: var(--ecp-gray);
   border-radius: var(--ecp-radius-md);
-  padding: 48px 52px;
+  padding: 48px 56px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1926,7 +2054,7 @@ img {
 .ecp-testimonial-box__quote {
   font-size: 1.06rem;
   color: var(--ecp-text);
-  margin: 16px 0 28px;
+  margin: 16px 0 24px;
 }
 
 .ecp-quote-mark {
@@ -1934,12 +2062,12 @@ img {
   right: 34px;
   bottom: 28px;
   color: var(--ecp-lime);
-  opacity: 0.55;
+  opacity: 0.72;
 }
 
 .ecp-leaf-arrow {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--ecp-white);
   border: 1.5px solid var(--ecp-lime);
@@ -1948,14 +2076,62 @@ img {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
   transition: all 0.25s var(--ecp-ease);
+}
+
+.ecp-leaf-arrow__img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  transition: filter 0.25s ease;
+}
+
+.ecp-leaf-arrow:hover .ecp-leaf-arrow__img {
+  filter: brightness(0) invert(1);
 }
 
 .ecp-leaf-arrow:hover {
   background: var(--ecp-lime);
   color: var(--ecp-white);
   transform: scale(1.1);
+}
+
+.ecp-testimonial-stage {
+  position: relative;
+}
+
+.ecp-leaf-arrow--edge-prev,
+.ecp-leaf-arrow--edge-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.ecp-leaf-arrow--edge-prev {
+  left: -22px;
+}
+
+.ecp-leaf-arrow--edge-next {
+  right: -22px;
+}
+
+.ecp-leaf-arrow--edge-prev:hover,
+.ecp-leaf-arrow--edge-next:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 991.98px) {
+  .ecp-leaf-arrow--edge-prev,
+  .ecp-leaf-arrow--edge-next {
+    position: static;
+    transform: none;
+  }
+  .ecp-leaf-arrow--edge-prev:hover,
+  .ecp-leaf-arrow--edge-next:hover {
+    transform: scale(1.1);
+  }
 }
 
 /* ==========================================================================

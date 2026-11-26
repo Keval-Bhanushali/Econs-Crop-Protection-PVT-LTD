@@ -149,6 +149,35 @@ $(function () {
   }
 
   /* =========================================================================
+     3B. Scroll-Fill Two-Tone Section Titles (Reference Image 2)
+     ========================================================================= */
+  const fillTitles = Array.from(document.querySelectorAll('.ecp-scroll-fill-title'));
+
+  function updateScrollFillTitles() {
+    if (reducedMotion || !fillTitles.length) return;
+    const vh = window.innerHeight || 900;
+    fillTitles.forEach(function (el) {
+      const rect = el.getBoundingClientRect();
+      // Progress 0 when entering bottom (0.92 * vh), 1 when reaching upper-mid (0.35 * vh)
+      const raw = (vh * 0.92 - rect.top) / (vh * 0.57);
+      const clamped = Math.max(0, Math.min(1, raw));
+      const pos = (1 - clamped) * 100;
+      el.style.setProperty('--fill-pos', pos.toFixed(1) + '%');
+    });
+  }
+
+  /* =========================================================================
+     3C. FAQ Accordion Active-Green Card Sync (Reference Image 1)
+     ========================================================================= */
+  $('#econsFaqAccordion')
+    .on('show.bs.collapse', function (e) {
+      $(e.target).closest('.accordion-item').addClass('is-open');
+    })
+    .on('hide.bs.collapse', function (e) {
+      $(e.target).closest('.accordion-item').removeClass('is-open');
+    });
+
+  /* =========================================================================
      4. Product Carousel (Swiper) + Smooth Category Filtering
      ========================================================================= */
   const productSwiper = new Swiper('.productSwiper', {
@@ -305,6 +334,7 @@ $(function () {
     }
 
     requestParallax();
+    updateScrollFillTitles();
     syncVisibleReveals();
     checkRings();
     animateCounters();
